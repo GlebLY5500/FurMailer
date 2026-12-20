@@ -1,0 +1,30 @@
+@keyframes bg-move {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 100px 100px;
+  }
+}
+* {
+  padding: 0;
+  margin: 0;
+  color: black;
+  box-sizing: border-box;
+}
+
+body {
+  background: rgb(255, 192, 203) url("../media/images/PawPattern.png");
+  background-repeat: repeat;
+  background-size: 100px 100px;
+  animation: bg-move 20s linear infinite;
+  padding: 45px 100px;
+}
+
+#main-box {
+  width: 100%;
+  height: 40px;
+  border-radius: 10px;
+  box-shadow: 0 0 16px -5px rgba(0, 0, 0, 0.2);
+  background-color: pink;
+}
