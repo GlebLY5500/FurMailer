@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            padding: 0 20vw;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        #input-box{
+            width: 100%;
+        }
+        #api-input{
+            width: 70%;
+            padding: 5px 10px;
+            height: max-content;
+            min-height: 30px;
+        }
+        #paste-button{
+            padding: 5px;
+            height: max-content;
+            height: 30px;
+        }
+        .tooltip {
+        position: relative;
+        }
+
+        .tooltip::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 125%; /* Позиция сверху от элемента */
+        left: 50%;
+        transform: translateX(-50%);
+    
+            background: #222;
+            color: #fff;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            white-space: nowrap;
+    
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+            z-index: 100;
+        }
+
+        .tooltip:hover::after {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <h1>Добро пожаловать!</h1>
+    <h2>Это вероятно первый запуск на вашем устройстве, так что добавим первого бота!</h2>
+    <div id="input-box">
+        <input type="text" placeholder="Вставьте ваш api ключ бота" id="api-input">
+        <button class="tooltip" id="paste-button" data-tooltip="Вставить из буфера обмена">&#x1F4CB;</button>
+    </div>
+    <button id="add-bot-button">Добавить бота</button>
+
+    <script>
+        document.getElementById('paste-button').addEventListener('click', async () => {
+            try {
+                const text = await navigator.clipboard.readText();
+                document.getElementById('api-input').value = text;
+            } catch (err) {
+                console.log('Не удалось прочитать буфер:', err);
+            }
+        });
+        document.getElementById('add-bot-button').addEventListener('click', async () => {
+        const token = document.getElementById('api-input').value.trim();
+        if (!token) {
+            alert('Введите API-ключ бота');
+            return;
+        }
+
+        try {
+            const response = await fetch('/checkBot', {
+                    method: 'POST', // Обязательно POST, чтобы передать body
+                    headers: {
+                'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ token }) // Оборачиваем в JSON-объект
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    console.log('Успех:', result);
+                    alert(`Бот подключён: ${result.botName || 'OK'}`);
+                    window.location.replace('main.html');
+                } else {
+                alert(`Ошибка: ${result.error}`);
+                }
+            } catch (err) {
+                console.error('Ошибка сети:', err);
+            }
+        });
+
+        
+
+    </script>
+</body>
+</html>

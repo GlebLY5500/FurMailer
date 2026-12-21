@@ -1,3 +1,27 @@
+@font-face {
+  font-family: "Museo Cyrl";
+  src: url("../fonts/museo/EXLJBRIS_-_MUSEO_CYRL_100-WEBFONT (1).TTF") format("truetype");
+  font-weight: 100;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Museo Cyrl";
+  src: url("../fonts/museo/EXLJBRIS_-_MUSEO_CYRL_300-WEBFONT (1).TTF") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Museo Cyrl";
+  src: url("../fonts/museo/MUSEO_CYRL_500_REGULAR-WEBFONT (1).TTF") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Museo Cyrl";
+  src: url("../fonts/museo/EXLJBRIS_-_MUSEO_CYRL_900-WEBFONT (1).TTF") format("truetype");
+  font-weight: 900;
+  font-style: normal;
+}
 @keyframes bg-move {
   from {
     background-position: 0 0;
@@ -11,6 +35,7 @@
   margin: 0;
   color: black;
   box-sizing: border-box;
+  font-family: "Museo Cyrl";
 }
 
 body {
@@ -23,8 +48,96 @@ body {
 
 #main-box {
   width: 100%;
-  height: 40px;
+  min-height: 50px;
+  height: 85vh;
   border-radius: 10px;
   box-shadow: 0 0 16px -5px rgba(0, 0, 0, 0.2);
-  background-color: pink;
+  background-color: rgb(255, 184, 196);
+  padding: 5px;
+}
+#main-box #main-body {
+  display: flex;
+  gap: 5px;
+}
+
+#users {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 30%;
+  height: 100%;
+}
+
+#message-box {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+#message-box #messages {
+  width: 100%;
+  height: 100%;
+  border-radius: 15px;
+  background: rgb(255, 236, 246);
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+#message-box #messages .message {
+  background-color: rgb(255, 0, 157);
+  color: white;
+  font-family: "Museo Cyrl";
+  padding: 9px 11px;
+  border-radius: 16px;
+  transition: all 0.2s ease-in;
+}
+#message-box #messages .message:hover {
+  translate: 0 -1px;
+  box-shadow: 0 0 16px -5px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+}
+#message-box #messages .message-to {
+  align-self: flex-end;
+}
+#message-box #messages .message-to:has(+ .message-from), #message-box #messages .message-to:last-child {
+  border-bottom-right-radius: 0px;
+}
+#message-box #messages .message-from {
+  align-self: flex-start;
+}
+#message-box #messages .message-from:has(+ .message-to), #message-box #messages .message-from:last-child {
+  border-bottom-left-radius: 0px;
+}
+
+.user-card {
+  padding: 5px;
+  border-radius: 15px;
+  background-color: rgb(255, 236, 246);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 0 16px -5px rgba(0, 0, 0, 0.2);
+  transition: all 0.2s ease-in;
+}
+.user-card img {
+  border-radius: 100%;
+  box-shadow: 0 0 16px -5px rgba(0, 0, 0, 0.2);
+  margin-right: 10px;
+}
+.user-card input[type=radio] {
+  -moz-appearance: none;
+       appearance: none;
+  -webkit-appearance: none;
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.user-card:hover {
+  translate: 0 -1px;
+}
+.user-card:has(input:checked) {
+  color: white;
+  background-color: rgb(255, 0, 157);
+  border-radius: 100px;
 }
