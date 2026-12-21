@@ -3,58 +3,122 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>FurryMailer</title>
 
     <link href="styles/main.css" rel="stylesheet" media="all">
 </head>
 <body>
     
     <div id="main-box">
-        <div id="main-top">
+        <div id="main-header">
             HELLO
         </div>
         <div id="main-body">
-            <div id="users">
-                <label class="user-card">
-                    <input type="radio" name="user" value="0">
-                    <img src="media/images/placeholder.jpg" width="40px" height="40px">
-                    TEST USER1
-                </label>
-                <label class="user-card">
-                    <input type="radio" name="user" value="1">
-                    <img src="media/images/placeholder.jpg" width="40px" height="40px">
-                    TEST USER2
-                </label>
-                <label class="user-card">
-                    <input type="radio" name="user" value="2">
-                    <img src="media/images/placeholder.jpg" width="40px" height="40px">
-                    TEST USER3
-                </label>
-                <label class="user-card">
-                    <input type="radio" name="user" value="3">
-                    <img src="media/images/placeholder.jpg" width="40px" height="40px">
-                    TEST USER4
-                </label>
-            </div>
-            <div>
-                <div id="message-box">
-                    <div id="message-box-header">
-                        test
-                    </div>
-                    <div id="messages">
-                        
-                        <p class="message message-to">Привет</p>
-                        <p class="message message-from">Иди нахуй</p>
-                        <p class="message message-from">Хуесос</p>
-                        <p class="message message-from">Не пиши сюда больше</p>
-                        <p class="message message-to">Что я тебе сделал</p>
-                        <p class="message message-to">Сучка</p>
-                    </div>
+            <div id="user-box">
+                <div id="user-box-header">
+                    USER LIST
+                </div>
+                <div id="users">
+                    <label class="user-card">
+                        <input type="radio" name="user" value="0" checked>
+                        <img src="media/images/placeholder.jpg" width="40px" height="40px">
+                        TEST USER1
+                    </label>
+                    <label class="user-card">
+                        <input type="radio" name="user" value="1">
+                        <img src="media/images/placeholder.jpg" width="40px" height="40px">
+                        TEST USER2
+                    </label>
+                    <label class="user-card">
+                        <input type="radio" name="user" value="2">
+                        <img src="media/images/placeholder.jpg" width="40px" height="40px">
+                        TEST USER3
+                    </label>
+                    <label class="user-card">
+                        <input type="radio" name="user" value="3">
+                        <img src="media/images/placeholder.jpg" width="40px" height="40px">
+                        TEST USER4
+                    </label>
                 </div>
                 
             </div>
+            <div id="message-box">
+                <div id="message-box-header">
+                    CHAT WINDOW (будет тут и юзернейм и ава, и прочая фигня)
+                </div>
+                <div id="messages">
+                    
+                    <p class="message message-to">Привет</p>
+                    <p class="message message-from">Иди нахуй</p>
+                    <p class="message message-from">Хуесос</p>
+                    <p class="message message-from">Не пиши сюда больше</p>
+                    <p class="message message-to">Что я тебе сделал</p>
+                    <p class="message message-to">Сучка</p>
+                    <p class="message message-from"><img src="media/images/gleb.png">Соси</p>
+                    <p class="message message-from">Лан извини братик, не хотел</p>
+                    <p class="message message-to">Лан прощаю бро 🤝</p>
+                    <p class="message message-to"><img src="media/images/kotozayac.jfif"></p>
+                </div>
+                <div id="message-box-sender">
+                    <textarea rows="1" placeholder="Напишите сообщение..." id="text-input"></textarea>
+                    <button id="send-button">
+                        &#10148;
+                    </button>
+                </div>
+            </div>
+                
         </div>
     </div>
 
+
+    <script>
+        const message_box_messages = document.getElementById("messages");
+        const textInput = document.getElementById("text-input");
+        const send_button = document.getElementById("send-button");
+
+        function autoResizeInput() {
+            textInput.style.height = "auto";
+            textInput.style.height = textInput.scrollHeight + "px";
+        }
+        function updateShadow() {
+            const isAtBottom = Math.floor(message_box_messages.scrollHeight - message_box_messages.scrollTop) <= message_box_messages.clientHeight;
+            message_box_messages.classList.toggle('is-bottom', isAtBottom);
+            localStorage.setItem("CurrentScroll", String(Math.floor(message_box_messages.scrollTop)));
+        }
+        
+        message_box_messages.addEventListener('scroll', updateShadow);
+        window.addEventListener('load', () => {
+            const savedScroll = localStorage.getItem("CurrentScroll");
+            if (savedScroll !== null) {
+                message_box_messages.scrollTop = Number(savedScroll);
+            }
+            updateShadow();
+        });
+        textInput.addEventListener("input", autoResizeInput);
+        textInput.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" && !e.shiftKey) {
+                e.preventDefault();
+                document.getElementById("send-button").click();
+            }
+        });
+        
+        // PLACE HOLDER UNTIL TELEGRAM BOT DATA IMPLEMENTATION
+        send_button.addEventListener("click", ()=>{
+            const text = textInput.value;
+            textInput.value = "";
+            const message = document.createElement("p");
+            message.classList = "message message-to";
+            message.innerText = text;
+
+            message_box_messages.append(message);
+            message_box_messages.scrollTop = message_box_messages.scrollHeight
+        });
+        // PLACE HOLDER UNTIL TELEGRAM BOT DATA IMPLEMENTATION
+
+        
+
+        
+        
+    </script>
 </body>
 </html>
