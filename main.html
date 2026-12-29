@@ -16,26 +16,26 @@
         <div id="main-body">
             <div id="user-box">
                 <div id="user-box-header">
-                    USER LIST
+                    USER LIST <input type="text" placeholder="Search user..." id="user-searcher">
                 </div>
                 <div id="users">
                     <label class="user-card">
-                        <input type="radio" name="user" value="0" checked>
+                        <input type="radio" name="user" value="0" class="chosen-user">
                         <img src="media/images/placeholder.jpg" width="40px" height="40px">
                         TEST USER1
                     </label>
                     <label class="user-card">
-                        <input type="radio" name="user" value="1">
+                        <input type="radio" name="user" value="1" class="chosen-user">
                         <img src="media/images/placeholder.jpg" width="40px" height="40px">
                         TEST USER2
                     </label>
                     <label class="user-card">
-                        <input type="radio" name="user" value="2">
+                        <input type="radio" name="user" value="2" class="chosen-user">
                         <img src="media/images/placeholder.jpg" width="40px" height="40px">
                         TEST USER3
                     </label>
                     <label class="user-card">
-                        <input type="radio" name="user" value="3">
+                        <input type="radio" name="user" value="3" class="chosen-user">
                         <img src="media/images/placeholder.jpg" width="40px" height="40px">
                         TEST USER4
                     </label>
@@ -60,7 +60,7 @@
                     <p class="message message-to"><img src="media/images/kotozayac.jfif"></p>
                 </div>
                 <div id="message-box-sender">
-                    <textarea rows="1" placeholder="Напишите сообщение..." id="text-input"></textarea>
+                    <textarea rows="1" placeholder="Write message..." id="text-input"></textarea>
                     <button id="send-button">
                         &#10148;
                     </button>
@@ -104,12 +104,16 @@
         
         // PLACE HOLDER UNTIL TELEGRAM BOT DATA IMPLEMENTATION
         send_button.addEventListener("click", ()=>{
-            const text = textInput.value;
+            
+            const text = textInput.value.trim();
+            
             textInput.value = "";
+            autoResizeInput();
+            if(text == "") return;
             const message = document.createElement("p");
             message.classList = "message message-to";
             message.innerText = text;
-
+            
             message_box_messages.append(message);
             message_box_messages.scrollTop = message_box_messages.scrollHeight
         });
@@ -120,5 +124,6 @@
         
         
     </script>
+    <script src="scripts/main.js"></script>
 </body>
 </html>

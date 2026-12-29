@@ -1,4 +1,12 @@
 @echo off
+title Furmailer Server
+
+mode con: cols=70 lines=5
+
+powershell -NoProfile -Command "$code = 'using System; using System.Runtime.InteropServices; public class WinConsole { [StructLayout(LayoutKind.Sequential)] public struct COORD { public short X; public short Y; } [StructLayout(LayoutKind.Sequential)] public struct SMALL_RECT { public short Left; public short Top; public short Right; public short Bottom; } [StructLayout(LayoutKind.Sequential)] public struct CONSOLE_SCREEN_BUFFER_INFO_EX { public uint cbSize; public COORD dwSize; public COORD dwCursorPosition; public ushort wAttributes; public SMALL_RECT srWindow; public COORD dwMaximumWindowSize; public ushort wPopupAttributes; public bool bFullscreenSupported; [MarshalAs(UnmanagedType.ByValArray, SizeConst = 16)] public uint[] ColorTable; } [DllImport(\"kernel32.dll\")] public static extern IntPtr GetStdHandle(int nStdHandle); [DllImport(\"kernel32.dll\")] public static extern bool GetConsoleScreenBufferInfoEx(IntPtr hConsoleOutput, ref CONSOLE_SCREEN_BUFFER_INFO_EX lpConsoleScreenBufferInfoEx); [DllImport(\"kernel32.dll\")] public static extern bool SetConsoleScreenBufferInfoEx(IntPtr hConsoleOutput, ref CONSOLE_SCREEN_BUFFER_INFO_EX lpConsoleScreenBufferInfoEx); [DllImport(\"kernel32.dll\")] public static extern IntPtr GetConsoleWindow(); [DllImport(\"dwmapi.dll\")] public static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref uint attrValue, int attrSize); public static void ApplyPinkStyle() { IntPtr hOut = GetStdHandle(-11); CONSOLE_SCREEN_BUFFER_INFO_EX csbi = new CONSOLE_SCREEN_BUFFER_INFO_EX(); csbi.cbSize = (uint)Marshal.SizeOf(csbi); GetConsoleScreenBufferInfoEx(hOut, ref csbi); csbi.ColorTable[0] = 0x009370DB; csbi.ColorTable[15] = 0x00FFFFFF; csbi.wAttributes = 15; SetConsoleScreenBufferInfoEx(hOut, ref csbi); IntPtr hwnd = GetConsoleWindow(); uint captionColor = 0x006E4B9E; uint textColor = 0x00FFFFFF; DwmSetWindowAttribute(hwnd, 35, ref captionColor, 4); DwmSetWindowAttribute(hwnd, 36, ref textColor, 4); } }'; Add-Type -TypeDefinition $code; [WinConsole]::ApplyPinkStyle()"
+cls
+for /f %%a in ('echo prompt $E ^| cmd') do set "ESC=%%a"
+<nul set /p="%ESC%[1;97m"
 
 node scripts/server.js
 pause

@@ -80,6 +80,13 @@ body {
   border-radius: 15px;
   background: rgb(255, 236, 246);
   padding: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#main-box #main-body #user-box #user-box-header #user-searcher {
+  border: none;
+  padding: 5px;
 }
 #main-box #main-body #user-box #users {
   display: flex;
